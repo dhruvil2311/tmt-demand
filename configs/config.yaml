@@ -1,0 +1,42 @@
+project:
+  name: tmt-demand-forecast
+  random_seed: 42
+
+data:
+  raw_path: data/raw/demand.csv
+  ingested_path: data/interim/ingested.csv
+  processed_train_path: data/processed/train.csv
+  processed_test_path: data/processed/test.csv
+  inference_input_path: data/processed/inference_input.csv
+  reference_features_path: data/processed/reference_features.csv
+  shifted_monitoring_path: data/monitoring/current_features.csv
+  target: demand_tons
+
+features:
+  categorical: [sku, region]
+  numeric:
+    - price_per_ton
+    - competitor_price_per_ton
+    - inventory_tons
+    - promotion
+    - holiday
+    - rainfall_mm
+    - temperature_c
+    - orders_count
+    - lag_1_demand_tons
+    - lag_7_demand_tons
+    - lag_28_demand_tons
+    - rolling_7_mean
+    - rolling_28_mean
+  drop_from_model: [date, demand_tons]
+
+mlflow:
+  tracking_uri: ${MLFLOW_TRACKING_URI:-http://localhost:5000}
+  experiment_name: ${MLFLOW_EXPERIMENT_NAME:-tmt-demand-forecasting}
+  registered_model_name: ${MLFLOW_MODEL_NAME:-tmt-demand-forecast}
+  staging_alias: staging
+  production_alias: production
+
+monitoring:
+  drift_share_threshold: 0.30
+  feature_drift_threshold: 0.10

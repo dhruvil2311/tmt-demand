@@ -1,0 +1,1039 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TMT Demand Intelligence Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090d16;
+      --card-bg: rgba(17, 24, 39, 0.75);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --card-hover: rgba(255, 255, 255, 0.12);
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --text-sub: #6b7280;
+      --primary: #3b82f6;
+      --primary-glow: rgba(59, 130, 246, 0.25);
+      --emerald: #10b981;
+      --emerald-glow: rgba(16, 185, 129, 0.2);
+      --amber: #f59e0b;
+      --amber-glow: rgba(245, 158, 11, 0.2);
+      --rose: #f43f5e;
+      --rose-glow: rgba(244, 63, 94, 0.2);
+      --purple: #8b5cf6;
+      --code-bg: #060a12;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 15% 15%, #131c31 0%, #080c14 50%, #05070c 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+    }
+
+    /* Top Navigation / Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--card-border);
+      margin-bottom: 28px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px var(--primary-glow);
+    }
+
+    .logo-icon svg {
+      width: 24px;
+      height: 24px;
+      fill: #ffffff;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--card-border);
+      font-size: 12px;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .nav-badge:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      50% { transform: scale(1.2); opacity: 1; }
+      100% { transform: scale(0.95); opacity: 0.8; }
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .kpi-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .kpi-card:hover {
+      border-color: var(--card-hover);
+      transform: translateY(-2px);
+    }
+
+    .kpi-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-sub);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .status-badge.emerald {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .status-badge.amber {
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .status-badge.blue {
+      background: rgba(59, 130, 246, 0.15);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+
+    /* Main Two-Column Layout */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .panel-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 16px 0 8px;
+    }
+
+    /* Form Inputs */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(10, 16, 28, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      transition: all 0.2s ease;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-glow);
+    }
+
+    /* Quick Preset Buttons */
+    .presets-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .preset-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .preset-btn:hover {
+      background: rgba(255, 255, 255, 0.09);
+      color: #fff;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      border: 0;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      margin-top: 18px;
+      box-shadow: 0 4px 18px var(--primary-glow);
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+    }
+
+    .btn-submit:active {
+      transform: translateY(0);
+    }
+
+    /* Right Column Result Cards */
+    .right-column {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Prediction Result Showcase */
+    .prediction-hero {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.12) 0%, rgba(139, 92, 246, 0.08) 100%);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 16px;
+    }
+
+    .prediction-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #93c5fd;
+      margin-bottom: 6px;
+    }
+
+    .prediction-number {
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .prediction-unit {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .meta-pill {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .meta-pill strong {
+      color: #e5e7eb;
+    }
+
+    /* Drift Monitor Component */
+    .drift-header-summary {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .drift-bar-wrap {
+      margin-top: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .drift-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .drift-bar-threshold {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #ffffff;
+      box-shadow: 0 0 6px #fff;
+    }
+
+    .features-list {
+      max-height: 280px;
+      overflow-y: auto;
+      padding-right: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .features-list::-webkit-scrollbar {
+      width: 5px;
+    }
+    .features-list::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+    }
+
+    .feature-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: 8px;
+      font-size: 12px;
+    }
+
+    .feature-name {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: #d1d5db;
+    }
+
+    .action-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-secondary {
+      flex: 1;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      color: #e5e7eb;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Collapsible JSON Viewer */
+    details {
+      margin-top: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 8px 12px;
+    }
+
+    details summary {
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      user-select: none;
+    }
+
+    details summary:hover {
+      color: #fff;
+    }
+
+    pre {
+      margin-top: 10px;
+      background: var(--code-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #94a3b8;
+      max-height: 220px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    @media (max-width: 1024px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .main-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Header -->
+  <header>
+    <div class="brand">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+      </div>
+      <div>
+        <h1>TMT Demand Intelligence Platform</h1>
+        <div class="sub">Production-grade ML forecasting, registry lifecycle, and continuous drift observability.</div>
+      </div>
+    </div>
+    <div class="nav-links">
+      <div class="nav-badge"><span class="pulse-dot"></span> Cluster Healthy</div>
+      <a class="nav-badge" href="/docs" target="_blank">Swagger API</a>
+      <a class="nav-badge" href="http://localhost:5000" target="_blank">MLflow UI</a>
+      <a class="nav-badge" href="http://localhost:8085" target="_blank">Airflow DAGs</a>
+      <a class="nav-badge" href="/api/v1/metrics" target="_blank">Prometheus</a>
+    </div>
+  </header>
+
+  <!-- KPI Overview Cards -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-title">
+        <span>Inference Endpoint</span>
+        <span class="status-badge emerald" id="kpi-health-badge">Online</span>
+      </div>
+      <div class="kpi-value" id="kpi-health-status">READY</div>
+      <div class="kpi-sub">
+        <span>Avg Latency:</span> <strong id="kpi-latency">~9 ms</strong>
+      </div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-title">
+        <span>Active Model Registry</span>
+        <span class="status-badge blue" id="kpi-model-alias">production</span>
+      </div>
+      <div class="kpi-value" id="kpi-model-version">v1</div>
+      <div class="kpi-sub">
+        <span>Artifact:</span> <span id="kpi-model-source" style="font-family:'JetBrains Mono',monospace; font-size:11px;">MLflow Registry</span>
+      </div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-title">
+        <span>Data Drift Observability</span>
+        <span class="status-badge amber" id="kpi-drift-badge">Observing</span>
+      </div>
+      <div class="kpi-value" id="kpi-drift-status" style="font-size:22px;">CHECKING…</div>
+      <div class="kpi-sub" id="kpi-drift-sub">
+        Evaluating input distributions…
+      </div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-title">
+        <span>Orchestration Stack</span>
+        <span class="status-badge emerald">Local Stack</span>
+      </div>
+      <div class="kpi-value" style="font-size:22px;">Airflow & MLflow</div>
+      <div class="kpi-sub">
+        <span>Automated retrain pipeline active</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Grid -->
+  <div class="main-grid">
+    <!-- Left: Live Inference Form -->
+    <section class="panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <span>⚡ Real-Time Demand Inference</span>
+        </div>
+        <div class="presets-bar">
+          <span style="font-size:11px; color:var(--text-sub); margin-right:4px;">Presets:</span>
+          <button type="button" class="preset-btn" onclick="applyPreset('standard')">Standard</button>
+          <button type="button" class="preset-btn" onclick="applyPreset('monsoon')">Monsoon Surge</button>
+          <button type="button" class="preset-btn" onclick="applyPreset('promo')">Promo Discount</button>
+        </div>
+      </div>
+
+      <form id="inference-form">
+        <div class="section-label">Temporal & Geography</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Inference Date</label>
+            <input name="date" id="f-date" value="2026-09-25" type="date" required>
+          </div>
+          <div class="form-group">
+            <label>Product SKU</label>
+            <select name="sku" id="f-sku">
+              <option value="TMT_12MM" selected>TMT 12MM (Standard Fe500D)</option>
+              <option value="TMT_8MM">TMT 8MM (Residential)</option>
+              <option value="TMT_10MM">TMT 10MM (Commercial)</option>
+              <option value="TMT_16MM">TMT 16MM (Heavy Infrastructure)</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label>Supply Hub / Region</label>
+            <select name="region" id="f-region">
+              <option value="Mumbai" selected>Mumbai Central Depot</option>
+              <option value="Thane">Thane Industrial Zone</option>
+              <option value="NaviMumbai">Navi Mumbai Logistics Park</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="section-label">Commercial & Inventory Dynamics</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Price / Ton (₹)</label>
+            <input name="price_per_ton" id="f-price" value="56000" type="number" step="100" required>
+          </div>
+          <div class="form-group">
+            <label>Competitor Price / Ton (₹)</label>
+            <input name="competitor_price_per_ton" id="f-comp-price" value="56500" type="number" step="100" required>
+          </div>
+          <div class="form-group">
+            <label>Inventory in Stock (Tons)</label>
+            <input name="inventory_tons" id="f-inv" value="850" type="number" step="10" required>
+          </div>
+          <div class="form-group">
+            <label>Pending Order Requests</label>
+            <input name="orders_count" id="f-orders" value="42" type="number" required>
+          </div>
+        </div>
+
+        <div class="section-label">Environmental & Market Context</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Rainfall (mm)</label>
+            <input name="rainfall_mm" id="f-rain" value="12.0" type="number" step="0.1" required>
+          </div>
+          <div class="form-group">
+            <label>Avg Temperature (°C)</label>
+            <input name="temperature_c" id="f-temp" value="29.0" type="number" step="0.1" required>
+          </div>
+          <div class="form-group">
+            <label>Trade Promotion Active</label>
+            <select name="promotion" id="f-promo">
+              <option value="0" selected>No Promotion (0)</option>
+              <option value="1">Active Promotion (1)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Public / Seasonal Holiday</label>
+            <select name="holiday" id="f-holiday">
+              <option value="0" selected>Regular Business Day (0)</option>
+              <option value="1">Holiday (1)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="section-label">Historical Demand Lags (Tons)</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Lag 1 Day</label>
+            <input name="lag_1_demand_tons" id="f-lag1" value="710" type="number" step="1" required>
+          </div>
+          <div class="form-group">
+            <label>Lag 7 Days</label>
+            <input name="lag_7_demand_tons" id="f-lag7" value="690" type="number" step="1" required>
+          </div>
+          <div class="form-group">
+            <label>Lag 28 Days</label>
+            <input name="lag_28_demand_tons" id="f-lag28" value="650" type="number" step="1" required>
+          </div>
+          <div class="form-group">
+            <label>Rolling 7-Day Mean</label>
+            <input name="rolling_7_mean" id="f-roll7" value="700" type="number" step="0.5" required>
+          </div>
+          <div class="form-group full">
+            <label>Rolling 28-Day Mean</label>
+            <input name="rolling_28_mean" id="f-roll28" value="665" type="number" step="0.5" required>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit" id="btn-predict">
+          <span>🚀 Generate Demand Forecast</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- Right: Prediction Results & Monitoring Dashboard -->
+    <div class="right-column">
+      <!-- Live Prediction Showcase -->
+      <section class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <span>📊 Inference Result</span>
+          </div>
+          <span class="status-badge emerald" id="res-badge">Awaiting Query</span>
+        </div>
+
+        <div class="prediction-hero">
+          <div class="prediction-label">Estimated 24-Hour Dispatch Requirement</div>
+          <div class="prediction-number">
+            <span id="pred-value">222.34</span>
+            <span class="prediction-unit">Tons</span>
+          </div>
+          <div class="meta-pills">
+            <div class="meta-pill">Region: <strong id="res-region">Mumbai</strong></div>
+            <div class="meta-pill">SKU: <strong id="res-sku">TMT_12MM</strong></div>
+            <div class="meta-pill">Latency: <strong id="res-latency">9.19 ms</strong></div>
+            <div class="meta-pill">Model Version: <strong id="res-version">v1 (production)</strong></div>
+          </div>
+        </div>
+
+        <details>
+          <summary>🔍 Inspect Raw Request / Response JSON</summary>
+          <pre id="json-prediction-output">{"status": "Ready for prediction"}</pre>
+        </details>
+      </section>
+
+      <!-- Data Drift & Health Monitor -->
+      <section class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <span>🛡️ Feature Drift & Integrity Health</span>
+          </div>
+          <span class="status-badge amber" id="drift-status-badge">Drift Check Active</span>
+        </div>
+
+        <div class="drift-header-summary">
+          <div style="display:flex; justify-content:space-between; align-items:baseline;">
+            <div>
+              <span style="font-size:12px; color:var(--text-muted);">Current Batch Drift Share</span>
+              <div style="font-size:22px; font-weight:800;" id="drift-summary-text">57.9% Shifted</div>
+            </div>
+            <div style="text-align:right;">
+              <span style="font-size:11px; color:var(--text-sub);">ALERT THRESHOLD: 30%</span>
+              <div style="font-size:13px; font-weight:700;" id="drift-count-text">11 of 19 Features Flagged</div>
+            </div>
+          </div>
+          <div class="drift-bar-wrap">
+            <div class="drift-bar-fill" id="drift-bar-fill" style="width: 58%; background: linear-gradient(90deg, #f59e0b, #f43f5e);"></div>
+            <div class="drift-bar-threshold" style="left: 30%;" title="Alert Threshold: 30%"></div>
+          </div>
+        </div>
+
+        <div style="font-size:12px; font-weight:700; color:var(--text-muted); margin-bottom:8px;">
+          Feature Health Breakdown
+        </div>
+
+        <div class="features-list" id="features-container">
+          <div style="text-align:center; padding:20px; color:var(--text-muted); font-size:12px;">Loading feature health analysis…</div>
+        </div>
+
+        <div class="action-links">
+          <a class="btn-secondary" href="/reports/drift" target="_blank">
+            <span>📈 View Full Evidently Report</span>
+          </a>
+          <button type="button" class="btn-secondary" onclick="loadMonitoringData()">
+            <span>🔄 Re-check Drift</span>
+          </button>
+        </div>
+
+        <details>
+          <summary>📑 Full Monitoring Payload (JSON)</summary>
+          <pre id="json-monitoring-output">Loading monitoring data…</pre>
+        </details>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+
+// Presets data
+const PRESETS = {
+  standard: {
+    sku: "TMT_12MM", region: "Mumbai", price: 56000, compPrice: 56500,
+    inv: 850, orders: 42, rain: 12.0, temp: 29.0, promo: 0, holiday: 0,
+    lag1: 710, lag7: 690, lag28: 650, roll7: 700, roll28: 665
+  },
+  monsoon: {
+    sku: "TMT_16MM", region: "Thane", price: 54500, compPrice: 55000,
+    inv: 1200, orders: 18, rain: 78.5, temp: 25.0, promo: 1, holiday: 0,
+    lag1: 420, lag7: 460, lag28: 510, roll7: 440, roll28: 480
+  },
+  promo: {
+    sku: "TMT_8MM", region: "NaviMumbai", price: 52000, compPrice: 53500,
+    inv: 600, orders: 65, rain: 2.0, temp: 31.0, promo: 1, holiday: 1,
+    lag1: 820, lag7: 790, lag28: 710, roll7: 805, roll28: 750
+  }
+};
+
+function applyPreset(name) {
+  const p = PRESETS[name] || PRESETS.standard;
+  $('#f-sku').value = p.sku;
+  $('#f-region').value = p.region;
+  $('#f-price').value = p.price;
+  $('#f-comp-price').value = p.compPrice;
+  $('#f-inv').value = p.inv;
+  $('#f-orders').value = p.orders;
+  $('#f-rain').value = p.rain;
+  $('#f-temp').value = p.temp;
+  $('#f-promo').value = p.promo;
+  $('#f-holiday').value = p.holiday;
+  $('#f-lag1').value = p.lag1;
+  $('#f-lag7').value = p.lag7;
+  $('#f-lag28').value = p.lag28;
+  $('#f-roll7').value = p.roll7;
+  $('#f-roll28').value = p.roll28;
+}
+
+// Format p-value cleanly
+function formatSig(val) {
+  if (typeof val !== 'number') return '';
+  if (val < 0.0001) return '< 0.001';
+  return val.toFixed(4);
+}
+
+// Initial health and monitoring fetch
+async function initDashboard() {
+  try {
+    const healthRes = await fetch('/health/ready');
+    const healthData = await healthRes.json();
+    if (healthRes.ok) {
+      $('#kpi-health-status').textContent = 'ONLINE';
+      $('#kpi-health-badge').textContent = 'Ready';
+      $('#kpi-health-badge').className = 'status-badge emerald';
+      if (healthData.model) {
+        $('#kpi-model-version').textContent = `v${healthData.model.version || '1'}`;
+        $('#kpi-model-alias').textContent = healthData.model.alias || 'production';
+        $('#kpi-model-source').textContent = healthData.model.source || 'MLflow';
+      }
+    } else {
+      $('#kpi-health-status').textContent = 'DEGRADED';
+      $('#kpi-health-badge').textContent = 'Error';
+      $('#kpi-health-badge').className = 'status-badge amber';
+    }
+  } catch (e) {
+    $('#kpi-health-status').textContent = 'OFFLINE';
+  }
+
+  await loadMonitoringData();
+}
+
+// Load and render feature monitoring
+async function loadMonitoringData() {
+  try {
+    const res = await fetch('/api/v1/monitoring');
+    const data = await res.json();
+    $('#json-monitoring-output').textContent = JSON.stringify(data, null, 2);
+
+    if (data.status === 'not_available') {
+      $('#kpi-drift-status').textContent = 'AWAITING RUN';
+      $('#kpi-drift-badge').textContent = 'Not Run';
+      $('#kpi-drift-sub').textContent = 'Run monitoring pipeline';
+      $('#drift-summary-text').textContent = 'No Data';
+      $('#drift-count-text').textContent = '0 features evaluated';
+      $('#drift-bar-fill').style.width = '0%';
+      return;
+    }
+
+    const sharePct = (data.drift_share * 100).toFixed(1);
+    const isDrifted = data.drift_detected;
+
+    if (isDrifted) {
+      $('#kpi-drift-status').innerHTML = `<span style="color:#fbbf24;">ALERT (${sharePct}%)</span>`;
+      $('#kpi-drift-badge').textContent = 'Shift Detected';
+      $('#kpi-drift-badge').className = 'status-badge amber';
+      $('#kpi-drift-sub').textContent = `${data.drifted_features} of ${data.total_features} features above threshold`;
+      $('#drift-status-badge').textContent = 'Attention Needed';
+      $('#drift-status-badge').className = 'status-badge amber';
+      $('#drift-summary-text').textContent = `${sharePct}% Drift Share`;
+      $('#drift-bar-fill').style.background = 'linear-gradient(90deg, #f59e0b, #f43f5e)';
+    } else {
+      $('#kpi-drift-status').innerHTML = `<span style="color:#34d399;">STABLE (${sharePct}%)</span>`;
+      $('#kpi-drift-badge').textContent = 'Optimal';
+      $('#kpi-drift-badge').className = 'status-badge emerald';
+      $('#kpi-drift-sub').textContent = `All feature distributions in spec`;
+      $('#drift-status-badge').textContent = 'Distributions Normal';
+      $('#drift-status-badge').className = 'status-badge emerald';
+      $('#drift-summary-text').textContent = `${sharePct}% (Within Spec)`;
+      $('#drift-bar-fill').style.background = 'linear-gradient(90deg, #10b981, #3b82f6)';
+    }
+
+    $('#drift-count-text').textContent = `${data.drifted_features} of ${data.total_features} Features Flagged`;
+    $('#drift-bar-fill').style.width = `${Math.min(100, Math.max(5, sharePct))}%`;
+
+    // Render features list
+    if (data.feature_results) {
+      let html = '';
+      const sortedKeys = Object.keys(data.feature_results).sort((a, b) => {
+        return (data.feature_results[b].drifted ? 1 : 0) - (data.feature_results[a].drifted ? 1 : 0);
+      });
+
+      for (const key of sortedKeys) {
+        const feat = data.feature_results[key];
+        const badgeClass = feat.drifted ? 'amber' : 'emerald';
+        const badgeText = feat.drifted ? 'Shifted' : 'Stable';
+        const scoreLabel = feat.p_value !== undefined 
+          ? `p: ${formatSig(feat.p_value)}` 
+          : `sim: ${(feat.distribution_similarity || 0).toFixed(2)}`;
+
+        html += `
+          <div class="feature-item">
+            <span class="feature-name">${key}</span>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="font-size:11px; color:var(--text-sub);">${scoreLabel}</span>
+              <span class="status-badge ${badgeClass}">${badgeText}</span>
+            </div>
+          </div>
+        `;
+      }
+      $('#features-container').innerHTML = html;
+    }
+  } catch (err) {
+    console.error('Failed to load drift monitoring:', err);
+  }
+}
+
+// Handle Form Submission
+$('#inference-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = $('#btn-predict');
+  btn.disabled = true;
+  btn.innerHTML = '<span>⏳ Computing Inference…</span>';
+
+  const formData = new FormData(e.target);
+  const payload = Object.fromEntries(formData.entries());
+
+  const numFields = [
+    'price_per_ton', 'competitor_price_per_ton', 'inventory_tons', 'orders_count',
+    'rainfall_mm', 'temperature_c', 'lag_1_demand_tons', 'lag_7_demand_tons',
+    'lag_28_demand_tons', 'rolling_7_mean', 'rolling_28_mean'
+  ];
+  for (const k of numFields) payload[k] = Number(payload[k]);
+  payload.promotion = Number(payload.promotion);
+  payload.holiday = Number(payload.holiday);
+
+  try {
+    const res = await fetch('/api/v1/predict', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+
+    const data = await res.json();
+    $('#json-prediction-output').textContent = JSON.stringify(data, null, 2);
+
+    if (res.ok) {
+      $('#pred-value').textContent = Number(data.predicted_demand_tons).toFixed(2);
+      $('#res-region').textContent = payload.region;
+      $('#res-sku').textContent = payload.sku;
+      $('#res-latency').textContent = `${data.latency_ms} ms`;
+      $('#res-version').textContent = `v${data.model_version || '1'} (${data.model_alias || 'prod'})`;
+      $('#res-badge').textContent = 'Prediction Success';
+      $('#res-badge').className = 'status-badge emerald';
+      $('#kpi-latency').textContent = `${data.latency_ms} ms`;
+    } else {
+      $('#res-badge').textContent = 'Error';
+      $('#res-badge').className = 'status-badge amber';
+      $('#pred-value').textContent = '—';
+    }
+  } catch (err) {
+    $('#res-badge').textContent = 'Network Error';
+    $('#res-badge').className = 'status-badge amber';
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '<span>🚀 Generate Demand Forecast</span>';
+  }
+});
+
+initDashboard();
+</script>
+</body>
+</html>

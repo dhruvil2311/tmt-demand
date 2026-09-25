@@ -1,0 +1,34 @@
+model:
+  type: HistGradientBoostingRegressor
+  learning_rate: 0.08
+  max_iter: 250
+  max_leaf_nodes: 31
+  l2_regularization: 0.1
+  random_state: 42
+split:
+  test_days: 120
+validation:
+  max_missing_fraction: 0.02
+  max_future_date_days: 2
+  numeric_min:
+    demand_tons: 0
+    price_per_ton: 0
+    competitor_price_per_ton: 0
+    inventory_tons: 0
+    orders_count: 0
+    rainfall_mm: 0
+  numeric_max:
+    promotion: 1
+    holiday: 1
+  distribution:
+    price_per_ton:
+      mean_min: 45000
+      mean_max: 67000
+      p99_max: 65000
+    demand_tons:
+      mean_min: 50
+      mean_max: 300
+      p99_max: 400
+monitoring:
+  drift_share_threshold: 0.30
+  feature_drift_threshold: 0.10

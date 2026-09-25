@@ -1,0 +1,6 @@
+pytest==8.3.4
+httpx==0.28.1
+ruff==0.9.4
+pre-commit==4.0.1
+bandit==1.7.10
+pip-audit==2.7.3

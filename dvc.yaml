@@ -1,0 +1,48 @@
+stages:
+  generate:
+    cmd: python -m tmt_mlops.data.generate
+    outs:
+      - data/raw/demand.csv
+  ingest:
+    cmd: python -m tmt_mlops.pipeline.ingest
+    deps:
+      - data/raw/demand.csv
+      - configs/config.yaml
+    outs:
+      - data/interim/ingested.csv
+  validate:
+    cmd: python -m tmt_mlops.pipeline.validate
+    deps:
+      - data/interim/ingested.csv
+      - configs/config.yaml
+  transform:
+    cmd: python -m tmt_mlops.pipeline.transform
+    deps:
+      - data/interim/ingested.csv
+      - configs/config.yaml
+    outs:
+      - data/processed/train.csv
+      - data/processed/test.csv
+      - data/processed/inference_input.csv
+      - data/processed/reference_features.csv
+  train:
+    cmd: python -m tmt_mlops.model.train
+    deps:
+      - data/processed/train.csv
+      - configs/config.yaml
+      - params.yaml
+    outs:
+      - models/candidate.joblib
+  evaluate:
+    cmd: python -m tmt_mlops.model.evaluate
+    deps:
+      - data/processed/test.csv
+      - models/candidate.joblib
+      - configs/config.yaml
+    outs:
+      - reports/evaluation.json
+  register:
+    cmd: python -m tmt_mlops.model.register
+    deps:
+      - reports/evaluation.json
+      - configs/config.yaml

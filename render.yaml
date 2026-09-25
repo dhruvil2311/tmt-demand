@@ -1,0 +1,83 @@
+previews:
+  generation: automatic
+
+services:
+  - type: pserv
+    name: tmt-demand-mlflow
+    runtime: docker
+    region: singapore
+    plan: 0.5c-512mb
+    dockerfilePath: ./docker/mlflow/Dockerfile
+    dockerContext: .
+    envVars:
+      - key: BACKEND_STORE_URI
+        fromDatabase:
+          name: tmt-demand-db
+          property: connectionString
+      - key: ARTIFACT_ROOT
+        value: /mlartifacts
+    disk:
+      name: mlflow-artifacts
+      mountPath: /mlartifacts
+      sizeGB: 5
+
+  - type: web
+    name: tmt-demand-api
+    runtime: docker
+    region: singapore
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health/live
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DEMO_MODE
+        value: "true"
+      - key: ALLOW_DEMO_FALLBACK
+        value: "true"
+      - key: API_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: tmt-demand-db
+          property: connectionString
+      - key: MLFLOW_TRACKING_URI
+        fromService:
+          type: pserv
+          name: tmt-demand-mlflow
+          property: hostport
+      - key: MLFLOW_MODEL_NAME
+        value: tmt-demand-forecast
+      - key: MLFLOW_PRODUCTION_ALIAS
+        value: production
+
+  - type: cron
+    name: tmt-demand-training
+    runtime: docker
+    region: singapore
+    plan: 0.5c-512mb
+    schedule: "0 2 * * *"
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    dockerCommand: python scripts/bootstrap_demo.py
+    envVars:
+      - key: MLFLOW_TRACKING_URI
+        fromService:
+          type: pserv
+          name: tmt-demand-mlflow
+          property: hostport
+      - key: MLFLOW_MODEL_NAME
+        value: tmt-demand-forecast
+      - key: DATABASE_URL
+        fromDatabase:
+          name: tmt-demand-db
+          property: connectionString
+
+databases:
+  - name: tmt-demand-db
+    plan: free
+    region: singapore
+    postgresMajorVersion: "17"
+    diskSizeGB: 1

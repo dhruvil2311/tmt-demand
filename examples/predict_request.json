@@ -1,0 +1,18 @@
+{
+  "date": "2026-01-15",
+  "sku": "TMT_12MM",
+  "region": "Mumbai",
+  "price_per_ton": 56000,
+  "competitor_price_per_ton": 55800,
+  "inventory_tons": 420,
+  "promotion": 0,
+  "holiday": 0,
+  "rainfall_mm": 1.2,
+  "temperature_c": 27.4,
+  "orders_count": 15,
+  "lag_1_demand_tons": 145,
+  "lag_7_demand_tons": 139,
+  "lag_28_demand_tons": 151,
+  "rolling_7_mean": 143.5,
+  "rolling_28_mean": 147.1
+}
