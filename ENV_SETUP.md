@@ -99,11 +99,11 @@ ALLOW_DEMO_FALLBACK=false
 
 Then train/register a production model before accepting traffic.
 
-## 4. Resume demo recommendation
+## 4. Demo recommendation
 
-For the resume link, keep `DEMO_MODE=true` but set a real `API_KEY`. The root page is a visual demo and the `/docs` page exposes the engineering API.
+For the link, keep `DEMO_MODE=true` but set a real `API_KEY`. The root page is a visual demo and the `/docs` page exposes the engineering API.
 
-Recommended resume URL format:
+Recommended URL format:
 
 ```text
 https://<your-render-service>.onrender.com/
