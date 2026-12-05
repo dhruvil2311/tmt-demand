@@ -1,13 +1,4 @@
 # TMT Demand Intelligence — Production MLOps Platform
-
-> **Resume-grade end-to-end machine learning system:** reproducible data, validation gates, MLflow experiments + Registry, metric-gated model promotion, FastAPI real-time/batch inference, PostgreSQL auditability, Prometheus observability, Evidently drift monitoring, Airflow retraining and cloud deployment-as-code.
-
-**Live demo:** `https://<your-render-service>.onrender.com/`  
-**API docs:** `https://<your-render-service>.onrender.com/docs`  
-**Cloud IaC:** `render.yaml`
-
----
-
 ## Why this project is different from a normal ML portfolio project
 
 A normal ML project often ends at:
@@ -363,18 +354,6 @@ See [`docs/SECURITY.md`](docs/SECURITY.md).
 7. Show `rollback_model.py` and explain why no source-code deployment is necessary for a registry alias rollback.
 8. Open `/docs` and demonstrate batch inference plus shadow prediction.
 
-See [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md).
-
----
-
-## Resume entry
-
-Copy the version in [`RESUME_SNIPPET.md`](RESUME_SNIPPET.md).
-
-The project is intentionally written around the engineering responsibilities companies care about after the first model training run: reproducibility, deployment, governance, monitoring, retraining and recovery.
-
----
-
 ## Documentation
 
 - [`ENV_SETUP.md`](ENV_SETUP.md) — environment variables and startup
@@ -387,11 +366,7 @@ The project is intentionally written around the engineering responsibilities com
 - [`docs/API.md`](docs/API.md) — API reference
 - [`docs/OPERATIONS.md`](docs/OPERATIONS.md) — operations and rollback
 - [`docs/SECURITY.md`](docs/SECURITY.md) — security/threat model
-- [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md) — model limitations and intended use
-- [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) — 3-minute walkthrough
-- [`docs/RESUME.md`](docs/RESUME.md) — resume-ready entry
-
----
+- [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md) — model limitations and intended use---
 
 ## License
 
